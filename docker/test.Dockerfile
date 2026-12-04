@@ -16,7 +16,7 @@ RUN \
     dnf install -y python3 git && \
     dnf clean all; \
   elif command -v pacman > /dev/null 2>&1; then \
-    pacman -Sy --noconfirm python git; \
+    pacman -Syu --noconfirm python git; \
   else \
     echo "ERROR: no supported package manager found (apt-get, dnf, pacman)" >&2 && exit 1; \
   fi
