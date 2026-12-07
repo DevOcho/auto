@@ -168,7 +168,7 @@ jobs:
         sha256sum -c "$helm.sha256sum"
         tar xzf "$helm" && sudo install "linux-$arch/helm" /usr/local/bin/helm
         sudo apt-get update -qq && sudo apt-get install -y -qq mkcert libnss3-tools
-        k3d version | head -1 && kubectl version --client | head -1 && helm version --short
+        k3d version | sed -n 1p && kubectl version --client | sed -n 1p && helm version --short
 
     - name: Install auto from this build
       run: |
